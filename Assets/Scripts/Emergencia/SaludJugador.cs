@@ -40,6 +40,13 @@ public class SaludJugador : MonoBehaviour
  
     public bool Derrotado => derrotado;
     public float Vida => vida;
+    public float VidaMaxima => vidaMaxima;
+
+    // La pantalla de resultados reemplaza el aviso original de derrota.
+    public void OcultarMensajeFinal()
+    {
+        if (mensajeFinal) mensajeFinal.SetActive(false);
+    }
 
     public void RecibirDanoHumo(float cantidad)
     {
