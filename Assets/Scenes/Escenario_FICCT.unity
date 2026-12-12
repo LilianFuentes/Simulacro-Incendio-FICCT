@@ -40287,6 +40287,56 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &347937166
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 347937168}
+  - component: {fileID: 347937167}
+  m_Layer: 0
+  m_Name: Sistema_Senales_FICCT
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &347937167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 347937166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35d5a1764a71fd54b8018c956e9b1a39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SenalesFICCT
+  personas: {fileID: 336962364}
+  rutas: {fileID: 2051201234}
+  principal: {fileID: 1527818276}
+  alternativa: {fileID: 885105080}
+  textoPrincipal: {fileID: 108772861}
+  textoAlternativa: {fileID: 560958263}
+--- !u!4 &347937168
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 347937166}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &348540868
 GameObject:
   m_ObjectHideFlags: 0
@@ -119720,7 +119770,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f1139e1fdf3ab8b4baebf49d854ef0a8, type: 2}
+  - {fileID: 2100000, guid: fa92467cc543c9c4b881b59182f00cdf, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -207312,7 +207362,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f1139e1fdf3ab8b4baebf49d854ef0a8, type: 2}
+  - {fileID: 2100000, guid: fa92467cc543c9c4b881b59182f00cdf, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -291897,3 +291947,4 @@ SceneRoots:
   - {fileID: 336962365}
   - {fileID: 1838551129}
   - {fileID: 2051201235}
+  - {fileID: 347937168}
