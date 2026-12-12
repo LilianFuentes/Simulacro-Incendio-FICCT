@@ -38,12 +38,23 @@ public class SaludJugador : MonoBehaviour
         tiempoEnLlamas = segundosEnLlamas;
     }
  
+    public bool Derrotado => derrotado;
+    public float Vida => vida;
+
+    public void RecibirDanoHumo(float cantidad)
+    {
+        if (derrotado || cantidad <= 0f) return;
+        vida = Mathf.Max(0f, vida - cantidad);
+        barraVida.value = vida;
+        if (vida <= 0f) Perder();
+    }
+
     void Update()
     {
         if (derrotado)
         {
             // Con R se vuelve a cargar la escena desde el principio.
-            if (Keyboard.current.rKey.wasPressedThisFrame)
+            if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             }

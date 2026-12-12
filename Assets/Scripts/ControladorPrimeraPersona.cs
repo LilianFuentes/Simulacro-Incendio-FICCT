@@ -23,10 +23,36 @@ public class ControladorPrimeraPersona : MonoBehaviour
     CharacterController controlador;
     float velocidadVertical;
     float giroVertical;
+    float alturaNormal;
+    Vector3 centroNormal, camaraNormal;
+    public bool Agachado { get; private set; }
+
+    void ActualizarPostura()
+    {
+        var k = Keyboard.current;
+        bool pedir = k != null && (k.leftCtrlKey.isPressed || k.rightCtrlKey.isPressed || k.cKey.isPressed);
+        float alturaBaja = Mathf.Max(controlador.radius * 2f + .04f, alturaNormal * .60f);
+        if (!pedir && Agachado)
+        {
+            // Comprueba el espacio por encima de la cabeza sin detectar el propio jugador.
+            float baseY = centroNormal.y - alturaNormal * .5f;
+            Vector3 abajo = transform.TransformPoint(new Vector3(centroNormal.x,baseY + alturaBaja - controlador.radius + .04f,centroNormal.z));
+            Vector3 arriba = transform.TransformPoint(new Vector3(centroNormal.x,baseY + alturaNormal - controlador.radius,centroNormal.z));
+            foreach (var col in Physics.OverlapCapsule(abajo,arriba,controlador.radius*.92f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))
+                if (col.transform != transform && !col.transform.IsChildOf(transform)) { pedir = true; break; }
+        }
+        Agachado = pedir;
+        float altura = Agachado ? alturaBaja : alturaNormal;
+        controlador.height = altura;
+        controlador.center = centroNormal - Vector3.up * ((alturaNormal - altura)*.5f);
+        camara.localPosition = camaraNormal - Vector3.up * (alturaNormal - altura);
+    }
+
 
     void Awake()
     {
         controlador = GetComponent<CharacterController>();
+        alturaNormal = controlador.height; centroNormal = controlador.center; camaraNormal = camara.localPosition;
     }
 
     void OnEnable()
@@ -46,6 +72,7 @@ public class ControladorPrimeraPersona : MonoBehaviour
 
     void Update()
     {
+        ActualizarPostura();
         Mirar();
         Mover();
     }
@@ -63,7 +90,7 @@ public class ControladorPrimeraPersona : MonoBehaviour
     void Mover()
     {
         Vector2 entrada = accionMover.action.ReadValue<Vector2>();
-        float velocidad = accionCorrer.action.IsPressed() ? velocidadCorrer : velocidadCaminar;
+        float velocidad = Agachado ? velocidadCaminar * .55f : (accionCorrer.action.IsPressed() ? velocidadCorrer : velocidadCaminar);
 
         // Convierte la tecla pulsada en una dirección según hacia dónde mira el jugador.
         Vector3 direccion = transform.right * entrada.x + transform.forward * entrada.y;

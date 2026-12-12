@@ -242689,7 +242689,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 14.5
+      value: 11.3
       objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalRotation.w
@@ -248487,6 +248487,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1838044518}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1838551127
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1838551129}
+  - component: {fileID: 1838551128}
+  m_Layer: 0
+  m_Name: Sistema_Incendio_FICCT
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1838551128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1838551127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06f68d8cb7de5af45b1a5f5f0f4846a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IncendioFICCT
+  personas: {fileID: 336962364}
+  edificio: {fileID: 593488100}
+  salud: {fileID: 1985606573}
+  controlador: {fileID: 1985606570}
+  originales:
+  - {fileID: 1798957318}
+  - {fileID: 5736243264522620695}
+  rojo: {fileID: 2100000, guid: 72fa64e6a6db9bf4ebd0d361f71a5fc0, type: 2}
+  gris: {fileID: 2100000, guid: 6e52a5f9702147b43907fd23e6b36381, type: 2}
+  particulas: {fileID: 2100000, guid: f505d31b02773a04f9b144848a3d77aa, type: 2}
+--- !u!4 &1838551129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1838551127}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1842040893
 GameObject:
   m_ObjectHideFlags: 0
@@ -290912,7 +290966,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 14.5
+      value: 11.3
       objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalRotation.w
@@ -290980,3 +291034,4 @@ SceneRoots:
   - {fileID: 315573540}
   - {fileID: 593488100}
   - {fileID: 336962365}
+  - {fileID: 1838551129}
