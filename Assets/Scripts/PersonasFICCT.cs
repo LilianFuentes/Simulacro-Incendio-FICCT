@@ -16,6 +16,8 @@ public class PersonasFICCT : MonoBehaviour
     public int Guiados { get; private set; }
     public float InicioEmergencia { get; private set; }
     public int TotalPersonas => personas.Count;
+    public int RutasRecalculadas { get; private set; }
+    public RutasFICCT bloqueo;
 
     enum Estado { Paseando, Esperando, Siguiendo, Evacuando, ASalvo }
     class Persona
@@ -23,7 +25,7 @@ public class PersonasFICCT : MonoBehaviour
         public NavMeshAgent agente;
         public Transform cuerpo, piernaA, piernaB, brazoA, brazoB;
         public Estado estado;
-        public bool atrapado, desorientado, guiado, pasoSalida;
+        public bool atrapado, desorientado, guiado, pasoSalida, revisionBloqueo;
         public Vector3[] rutas;
         public Vector3 patio, salida;
         public float siguiente;
@@ -183,6 +185,22 @@ public class PersonasFICCT : MonoBehaviour
                 if(Cerca(p.agente.transform.position,p.patio,.65f)) Llegar(p);
                 else if(Time.time>=p.siguiente)
                 {
+                    // Tras el carve, descarta el objetivo anterior y selecciona una salida valida.
+                    if(bloqueo && bloqueo.Bloqueada && !p.revisionBloqueo)
+                    {
+                        p.revisionBloqueo=true;
+                        Vector3 actual=p.agente.transform.position;
+                        // Los que ya estan fuera no deben regresar al edificio.
+                        if(actual.y<1f && (actual.z< -1.6f || actual.x>36.4f || actual.x<-.4f || actual.z>16.4f))
+                            p.pasoSalida=true;
+                        else
+                        {
+                            p.agente.ResetPath();
+                            if(Punto(salidaEmergencia.position,out Vector3 alternativa) && Ruta(actual,alternativa) && Ruta(alternativa,p.patio))
+                            { p.salida=alternativa; p.pasoSalida=false; RutasRecalculadas++; }
+                            else { p.pasoSalida=true; Debug.LogWarning("FICCT: ruta alternativa no disponible para "+p.agente.name+"; se intenta el patio."); }
+                        }
+                    }
                     if(!p.pasoSalida && (Cerca(p.agente.transform.position,p.salida,1.25f) || !Ruta(p.agente.transform.position,p.salida))) p.pasoSalida=true;
                     Vector3 destino=p.pasoSalida?p.patio:p.salida;
                     Ir(p,destino); p.siguiente=Time.time+1.2f;
